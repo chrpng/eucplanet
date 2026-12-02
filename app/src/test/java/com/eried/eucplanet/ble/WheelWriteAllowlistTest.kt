@@ -121,6 +121,8 @@ class WheelWriteAllowlistTest {
 
     private fun byteMethods(): List<Method> =
         WheelAdapter::class.java.methods
+            // Kotlin adds static synthetic bridges (access$...$jd) for default methods.
+            .filter { m -> !m.isSynthetic && !java.lang.reflect.Modifier.isStatic(m.modifiers) }
             .filter { m ->
                 val r = m.genericReturnType.typeName
                 r == "byte[]" || r == "java.util.List<byte[]>"
