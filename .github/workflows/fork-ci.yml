@@ -44,6 +44,13 @@ jobs:
         env:
           GRADLE_OPTS: -Xmx4g -Dorg.gradle.jvmargs=-Xmx4g
 
+      - name: Print failing test messages
+        if: failure()
+        run: |
+          for f in $(grep -l "<failure" app/build/test-results/testDebugUnitTest/*.xml 2>/dev/null); do
+            echo "::group::$f"; grep -A40 "<failure" "$f" | head -80; echo "::endgroup::"
+          done
+
       - name: Upload test reports
         if: failure()
         uses: actions/upload-artifact@v4
@@ -96,6 +103,13 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace
+
+      - name: Print failing on-device test messages
+        if: failure()
+        run: |
+          for f in $(grep -rl "<failure" app/build/outputs/androidTest-results/ 2>/dev/null); do
+            echo "::group::$f"; grep -A40 "<failure" "$f" | head -80; echo "::endgroup::"
+          done
 
       - name: Upload on-device test reports
         if: always()

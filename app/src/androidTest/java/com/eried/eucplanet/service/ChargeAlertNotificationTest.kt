@@ -53,11 +53,19 @@ class ChargeAlertNotificationTest {
         ctx.getSystemService(NotificationManager::class.java)
             .notify(ChargeAlertNotification.NOTIFICATION_ID, n)
         // Left posted on purpose: the point of this one is the screenshot.
-        val active = ctx.getSystemService(NotificationManager::class.java).activeNotifications
+        // notify() is asynchronous, so give the system a moment to list it.
+        val nm = ctx.getSystemService(NotificationManager::class.java)
+        var count = 0
+        val deadline = android.os.SystemClock.uptimeMillis() + 5_000
+        while (android.os.SystemClock.uptimeMillis() < deadline) {
+            count = nm.activeNotifications.count { it.id == ChargeAlertNotification.NOTIFICATION_ID }
+            if (count > 0) break
+            Thread.sleep(100)
+        }
         assertEquals(
-            "the alert did not reach the shade",
+            "the alert did not reach the shade (notifications enabled: ${nm.areNotificationsEnabled()})",
             1,
-            active.count { it.id == ChargeAlertNotification.NOTIFICATION_ID },
+            count,
         )
     }
 }
