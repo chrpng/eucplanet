@@ -49,8 +49,13 @@ class WheelWriteAllowlistTest {
         "16 02" to "per-pack BMS cell voltages",
     )
 
-    private fun v12Adapter() = InMotionV2Adapter().apply {
-        detectedModel = InMotionV2Model.V12HS
+    /** Identified the way a real wheel does it: its carType reply (series 7, type 1 = id 71). */
+    private fun v12Adapter() = InMotionV2Adapter().also { a ->
+        val carType = InMotionV2Protocol.buildPacket(
+            0x14, 0x82.toByte(), byteArrayOf(0x01, 0x01, 7, 1, 0, 0, 0)
+        )
+        a.onRawNotification(carType)
+        assertEquals(InMotionV2Model.V12HS, a.detectedModel)
     }
 
     @Test

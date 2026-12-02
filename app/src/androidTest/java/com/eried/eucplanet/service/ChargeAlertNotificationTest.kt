@@ -3,6 +3,8 @@ package com.eried.eucplanet.service
 import android.app.NotificationManager
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.rule.GrantPermissionRule
+import org.junit.Rule
 import com.eried.eucplanet.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -22,6 +24,14 @@ import org.junit.runner.RunWith
 class ChargeAlertNotificationTest {
 
     private val ctx = InstrumentationRegistry.getInstrumentation().targetContext
+
+    /** Android 13+ drops notifications from an app without POST_NOTIFICATIONS. */
+    @get:Rule val notifications: GrantPermissionRule =
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            GrantPermissionRule.grant(android.Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            GrantPermissionRule.grant()
+        }
 
     @Test fun itWearsTheBatteryIcon() {
         val n = ChargeAlertNotification.build(
