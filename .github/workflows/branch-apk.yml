@@ -45,6 +45,10 @@ permissions:
 
 jobs:
   meta:
+    # Upstream only: needs the maintainer's signing and Garmin secrets. Every
+    # other job needs this one, so the whole workflow skips on a fork, where
+    # fork-ci.yml runs the tests and builds the APK instead.
+    if: github.repository == 'eried/eucplanet'
     runs-on: ubuntu-latest
     outputs:
       branch: ${{ steps.meta.outputs.branch }}
