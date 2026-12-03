@@ -740,6 +740,10 @@ class WheelRepository(
      */
     @Volatile private var lockMaxSpeedKmh = 5f
 
+    /** elapsedRealtime of the newest telemetry frame, null until one arrives
+     *  after connecting. Read by the lock gate so an old speed cannot pass it. */
+    @Volatile private var lastTelemetryAtMs: Long? = null
+
     private fun startCooldown(busyFlag: MutableStateFlow<Boolean>, durationMs: Long, setUntil: (Long) -> Unit) {
         val now = System.currentTimeMillis()
         setUntil(now + durationMs)
@@ -1516,6 +1520,8 @@ class WheelRepository(
             // consumption and range stayed blank on its frozen distance.
             _wheelData.value = WheelData()
         }
+        // Every connect waits for a fresh frame before a lock is allowed.
+        lastTelemetryAtMs = null
         lastConnectedAddress = address
         bleManager.connect(address, name, isAuto)
     }
@@ -1760,9 +1766,21 @@ class WheelRepository(
         // Hard block the lock direction when the wheel is moving, any entry
         // path (Flic, watch, volume keys, dashboard) lands here. Unlock is
         // always allowed; if the wheel is already locked, speed is 0 anyway.
-        if (targetState && kotlin.math.abs(_wheelData.value.speed) >= lockMaxSpeedKmh &&
-            !cheatState.lockAtAnySpeed.value) {
-            Log.d(TAG, "lock blocked: speed=${_wheelData.value.speed} >= $lockMaxSpeedKmh")
+        // A stale frame is refused too: its speed may be an old 0 while the
+        // rider is riding. See LockSpeedGate.
+        val nowMs = android.os.SystemClock.elapsedRealtime()
+        val verdict = LockSpeedGate.check(
+            targetLocked = targetState,
+            speedKmh = _wheelData.value.speed,
+            maxSpeedKmh = lockMaxSpeedKmh,
+            lastTelemetryAtMs = lastTelemetryAtMs,
+            nowMs = nowMs,
+            pollIntervalMs = pollIntervalMs,
+            lockAtAnySpeed = cheatState.lockAtAnySpeed.value,
+        )
+        if (verdict != LockSpeedGate.Verdict.ALLOW) {
+            Log.d(TAG, "lock blocked ($verdict): speed=${_wheelData.value.speed} limit=$lockMaxSpeedKmh " +
+                "frameAgeMs=${lastTelemetryAtMs?.let { nowMs - it }}")
             return
         }
         _locked.value = targetState
@@ -2159,6 +2177,7 @@ class WheelRepository(
                 pendingAuthConfirmDeferred?.complete(result.success)
             }
             is DecodeResult.Telemetry -> {
+                lastTelemetryAtMs = android.os.SystemClock.elapsedRealtime()
                 val previous = _wheelData.value
                 // Families whose realtime frames can't recover the headlight state
                 // (P6 and V6 have no live byte). For these the optimistic lightOn is

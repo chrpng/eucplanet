@@ -96,9 +96,13 @@ class TripToolsInstrumentedTest {
             w.write("Date,Speed"); w.newLine()
             w.write("2026-08-09 12:00:00.000,10"); w.newLine()
         }
+        val before = plain.readText()
         val dest = File(tmp.root, "plain_out.csv")
         assertEquals(0, TripDerive.rewriteWheelIdentity(plain, dest, "X", null))
-        assertEquals(plain.readText(), dest.readText())
+        // With no Extra column nothing is written, and TripRepository.changeTripWheel
+        // keeps the original when no output appears. Either way the ride is unharmed.
+        assertEquals(before, plain.readText())
+        if (dest.exists()) assertEquals(before, dest.readText())
     }
 
     // --- Split ---------------------------------------------------------------
