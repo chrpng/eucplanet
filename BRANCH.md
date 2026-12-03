@@ -1,14 +1,14 @@
-# m0-guardrails (chrpng fork)
+# m1-v12-sim (chrpng fork)
 
-Fork of eried/eucplanet, based on its `main`. This branch adds safety checks
-and CI before any new features. Nothing visible changes in the app.
+Fork of eried/eucplanet, based on its `main`. This branch adds a simulated
+InMotion V12 HS and tests for the main V12 rider journey.
 
 ## Worked on
 
-- Lock safety: a lock is refused when the newest wheel reading is too old to trust (about 1 s at the default poll rate), so a fading link can't lock a moving wheel on an old 0 km/h. Unlock is never blocked.
-- Test that lists every packet type the app can send to an InMotion V12 HS and fails on any new one, so ride-critical settings can't be changed by accident.
-- Fork CI: unit tests, lint and a debug APK on every push, plus on-device tests in an emulator. The upstream branch workflow skips on forks.
+- Simulated V12 HS (Service Mode, scan screen "Simulate"): live data, light, horn, speed limits, lock and unlock, built from the app's V12 layouts.
+- Journey test: connect, model detection, live data, dashboard controls, lock with the auth step, wheel switched off.
 
 ## Please test
 
-- **V12 HS:** connect, then lock and unlock from the dashboard while standing still. Both should work as before. Lock should be refused while riding.
+- **Anyone with Service Mode on:** connect to "Virtual InMotion V12 HS", check that speed, battery and temperatures move, then try light, horn and lock.
+- **V12 HS riders:** compare a real ride's dashboard with the simulator. Anything that reads differently is a parser bug worth a capture.

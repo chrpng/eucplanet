@@ -1,7 +1,7 @@
 package com.eried.eucplanet.ble.virtual
 
 /**
- * Registry of the virtual wheels (InMotion V14, P6, V6, V8S, Begode Master,
+ * Registry of the virtual wheels (InMotion V14, P6, V12 HS, V6, V8S, Begode Master,
  * KingSong 18XL). The pseudo-address
  * "VIRTUAL:<id>" is what BleConnectionManager.connect() recognises to route
  * to the simulator instead of real GATT.
@@ -12,6 +12,8 @@ object VirtualWheelRegistry {
     private val factories: Map<String, () -> VirtualWheel> = mapOf(
         "V14" to ::V14VirtualWheel,
         "P6" to ::P6VirtualWheel,
+        // V12 HS built from the parser's layouts; swap in a real capture later.
+        "V12HS" to { V12HSVirtualWheel() },
         // Replays the real V6 dialect bytes end to end, see V6VirtualWheel.
         "V6" to ::V6VirtualWheel,
         "V8S" to { InMotionV1VirtualWheel() },
