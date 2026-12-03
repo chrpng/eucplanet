@@ -54,4 +54,14 @@ interface VirtualWheel {
 
     /** Reset internal state for a new "connection". Called by the manager. */
     fun reset() {}
+
+    /**
+     * False while the simulated wheel is switched off. The manager then treats
+     * the link as lost and reconnects when it reads true again, the way a real
+     * wheel drops and comes back after a power cycle.
+     */
+    val poweredOn: Boolean get() = true
+
+    /** Switch the simulated wheel off or on. False if this simulator has no power switch. */
+    fun setPower(on: Boolean): Boolean = false
 }

@@ -35,6 +35,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import com.eried.eucplanet.ble.virtual.VirtualLink
 import com.eried.eucplanet.ble.virtual.VirtualWheel
 import com.eried.eucplanet.ble.virtual.VirtualWheelRegistry
 import java.util.UUID
@@ -680,11 +681,58 @@ class BleConnectionManager(
         )
         wheel.reset()
         virtualWheel = wheel
+        virtualLink = VirtualLink.Link.UP
         currentAddress = VirtualWheelRegistry.pseudoAddress(id)
         _connectedAddress.value = currentAddress
         currentName = wheel.bleName.takeIf { it.isNotEmpty() }
         _connectedDeviceName.value = "${wheel.displayName} (virtual)"
         shouldReconnect = false
+        runVirtualHandshake(wheel)
+
+        // Push-only wheels (Begode, Veteran, push KingSong frames) stream
+        // telemetry without being polled. Drive that with a coroutine that
+        // calls onTick every 100 ms and emits whatever the simulator hands
+        // back. onTick defaults to emptyList() so request/response sims like
+        // V14 / P6 stay silent here. The same loop watches the simulator's
+        // power switch (see VirtualLink).
+        virtualTickJob?.cancel()
+        val tickStart = System.currentTimeMillis()
+        virtualTickJob = scope.launch {
+            while (true) {
+                delay(100)
+                val w = virtualWheel ?: break
+                when (VirtualLink.next(virtualLink, w.poweredOn)) {
+                    VirtualLink.Action.NONE -> {}
+                    VirtualLink.Action.LOSE -> loseVirtualLink()
+                    VirtualLink.Action.HUNT -> {
+                        virtualLink = VirtualLink.Link.HUNTING
+                        _connectionState.value = ConnectionState.SCANNING
+                    }
+                    VirtualLink.Action.RESTORE -> {
+                        Log.i(TAG, "Virtual wheel is back on; reconnecting")
+                        virtualLink = VirtualLink.Link.UP
+                        runVirtualHandshake(w)
+                    }
+                }
+                if (virtualLink != VirtualLink.Link.UP) continue
+                val elapsed = System.currentTimeMillis() - tickStart
+                for (resp in w.onTick(elapsed)) emitVirtualResponse(resp)
+            }
+        }
+    }
+
+    /** Link state of the virtual session; only the tick loop and connect/disconnect touch it. */
+    @Volatile private var virtualLink = VirtualLink.Link.UP
+
+    /** Bumped on every handshake and link loss, so a stale handshake cannot mark CONNECTED. */
+    @Volatile private var virtualLinkSeq = 0
+
+    /**
+     * The connect handshake for a virtual wheel, used on first connect and
+     * again when a switched-off simulator comes back.
+     */
+    private fun runVirtualHandshake(wheel: VirtualWheel) {
+        val seq = ++virtualLinkSeq
         _connectionState.value = ConnectionState.CONNECTING
 
         // Route the adapter dispatcher to the right family BEFORE the on-connect
@@ -701,9 +749,11 @@ class BleConnectionManager(
         scope.launch {
             // Brief delays so the UI's connection-state animations actually animate.
             delay(150)
+            if (seq != virtualLinkSeq || virtualWheel !== wheel) return@launch
             _connectionState.value = ConnectionState.INITIALIZING
             for (resp in wheel.onConnect()) emitVirtualResponse(resp)
             delay(150)
+            if (seq != virtualLinkSeq || virtualWheel !== wheel) return@launch
             // Mark CONNECTED last so writeReady gates open AFTER on-connect responses
             // have already filtered through the adapter: same ordering a real wheel
             // gets, where notifications start landing once the GATT subscription is up.
@@ -713,23 +763,29 @@ class BleConnectionManager(
                 "Connected (virtual): name=${currentName ?: "(none)"} adapter=${wheelAdapter.familyDisplayName}"
             )
         }
-
-        // Push-only wheels (Begode, Veteran, push KingSong frames) stream
-        // telemetry without being polled. Drive that with a coroutine that
-        // calls onTick every 100 ms and emits whatever the simulator hands
-        // back. onTick defaults to emptyList() so request/response sims like
-        // V14 / P6 stay silent here.
-        virtualTickJob?.cancel()
-        val tickStart = System.currentTimeMillis()
-        virtualTickJob = scope.launch {
-            while (true) {
-                delay(100)
-                val w = virtualWheel ?: break
-                val elapsed = System.currentTimeMillis() - tickStart
-                for (resp in w.onTick(elapsed)) emitVirtualResponse(resp)
-            }
-        }
     }
+
+    /** The simulator was switched off: report a disconnect, keep the session to reconnect it. */
+    private fun loseVirtualLink() {
+        Log.i(TAG, "Virtual wheel switched off; link lost")
+        virtualLinkSeq++
+        virtualLink = VirtualLink.Link.LOST
+        writeReady = false
+        synchronized(writeQueueLock) { writeQueue.clear() }
+        wheelAdapter.onDisconnect()
+        _connectionState.value = ConnectionState.DISCONNECTED
+        _connectedSinceMs.value = 0L
+        com.eried.eucplanet.diagnostics.DiagnosticsLogger.note(
+            "Disconnected (virtual): name=${currentName ?: "(none)"} wheel switched off"
+        )
+    }
+
+    /**
+     * Switch the connected virtual wheel off or on, to test the drop and
+     * reconnect path without hardware. False when no virtual wheel is
+     * connected or the simulator has no power switch.
+     */
+    fun setVirtualWheelPower(on: Boolean): Boolean = virtualWheel?.setPower(on) ?: false
 
     private fun emitVirtualResponse(rawBytes: ByteArray) {
         for (result in wheelAdapter.onRawNotification(rawBytes)) {
@@ -753,6 +809,8 @@ class BleConnectionManager(
         if (virtualWheel != null) {
             virtualTickJob?.cancel()
             virtualTickJob = null
+            virtualLinkSeq++
+            virtualLink = VirtualLink.Link.UP
             wheelAdapter.onDisconnect()
             virtualWheel = null
             _connectionState.value = ConnectionState.DISCONNECTED
