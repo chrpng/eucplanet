@@ -1477,6 +1477,10 @@
     <string name="media_control_pause_below">Pauză la sau sub</string>
     <string name="media_control_resume">Reia când accelerez</string>
     <string name="media_control_resume_above">Reia la sau peste</string>
+    <string name="media_control_play_on_connect">Pornește muzica la conectarea roții</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">Ultimul player folosit</string>
+    <string name="media_control_play_hint">Doar cu căști sau Bluetooth. O dată pe tură, nu după o întrerupere scurtă.</string>
     <string name="automation_require_external">Doar pe căști sau Bluetooth</string>
     <string name="proximity_lock_title">Blocarea monociclului</string>
     <string name="proximity_lock_enable">Blochează când mă îndepărtez</string>

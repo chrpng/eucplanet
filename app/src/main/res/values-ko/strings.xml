@@ -1165,6 +1165,10 @@
     <string name="media_control_pause_below">이 속도 이하에서 일시정지</string>
     <string name="media_control_resume">가속하면 다시 재생</string>
     <string name="media_control_resume_above">이 속도 이상에서 다시 재생</string>
+    <string name="media_control_play_on_connect">휠 연결 시 음악 재생</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">마지막으로 사용한 플레이어</string>
+    <string name="media_control_play_hint">헤드폰 또는 블루투스에서만. 주행당 한 번, 짧은 끊김 후에는 재생 안 함.</string>
     <string name="automation_require_external">헤드폰 또는 블루투스에서만</string>
     <string name="proximity_lock_title">휠 잠금</string>
     <string name="proximity_lock_enable">멀어지면 잠금</string>

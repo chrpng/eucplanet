@@ -1551,6 +1551,10 @@
     <string name="media_control_pause_below">Tạm dừng khi bằng hoặc dưới</string>
     <string name="media_control_resume">Phát tiếp khi tăng tốc</string>
     <string name="media_control_resume_above">Phát tiếp khi bằng hoặc trên</string>
+    <string name="media_control_play_on_connect">Phát nhạc khi bánh xe kết nối</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">Trình phát dùng gần nhất</string>
+    <string name="media_control_play_hint">Chỉ tai nghe hoặc Bluetooth. Một lần mỗi chuyến, không phát lại sau khi mất kết nối ngắn.</string>
     <string name="automation_require_external">Chỉ khi dùng tai nghe hoặc Bluetooth</string>
     <string name="proximity_lock_title">Khóa xe</string>
     <string name="proximity_lock_enable">Khóa khi tôi rời xe</string>

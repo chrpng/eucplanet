@@ -1551,6 +1551,10 @@
     <string name="media_control_pause_below">Jeda pada atau di bawah</string>
     <string name="media_control_resume">Lanjutkan saat saya melaju lagi</string>
     <string name="media_control_resume_above">Lanjutkan pada atau di atas</string>
+    <string name="media_control_play_on_connect">Putar musik saat roda terhubung</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">Pemutar terakhir</string>
+    <string name="media_control_play_hint">Hanya headphone atau Bluetooth. Sekali per perjalanan, tidak setelah putus sebentar.</string>
     <string name="automation_require_external">Hanya dengan headphone atau Bluetooth</string>
     <string name="proximity_lock_title">Kunci EUC</string>
     <string name="proximity_lock_enable">Kunci saat saya menjauh</string>

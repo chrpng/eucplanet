@@ -1171,6 +1171,10 @@
     <string name="media_control_pause_below">Wstrzymaj przy lub poniżej</string>
     <string name="media_control_resume">Wznów, gdy przyspieszam</string>
     <string name="media_control_resume_above">Wznów przy lub powyżej</string>
+    <string name="media_control_play_on_connect">Odtwarzaj muzykę po połączeniu koła</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">Ostatni odtwarzacz</string>
+    <string name="media_control_play_hint">Tylko słuchawki lub Bluetooth. Raz na jazdę, nie po krótkiej przerwie.</string>
     <string name="automation_require_external">Tylko przez słuchawki lub Bluetooth</string>
     <string name="proximity_lock_title">Blokada koła</string>
     <string name="proximity_lock_enable">Zablokuj, gdy się oddalę</string>

@@ -585,6 +585,10 @@
     <string name="media_control_pause_below">Pausa a questa velocità o sotto</string>
     <string name="media_control_resume">Riprendi quando accelero</string>
     <string name="media_control_resume_above">Riprendi a questa velocità o sopra</string>
+    <string name="media_control_play_on_connect">Avvia la musica quando la ruota si connette</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">Ultimo lettore usato</string>
+    <string name="media_control_play_hint">Solo cuffie o Bluetooth. Una volta per giro, non dopo una breve interruzione.</string>
     <string name="automation_require_external">Solo con cuffie o Bluetooth</string>
     <string name="proximity_lock_title">Blocco della ruota</string>
     <string name="proximity_lock_enable">Blocca se mi allontano</string>

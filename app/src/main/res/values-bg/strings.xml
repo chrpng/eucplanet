@@ -1638,6 +1638,10 @@
     <string name="media_control_pause_below">Пауза при или под</string>
     <string name="media_control_resume">Продължи при ускоряване</string>
     <string name="media_control_resume_above">Продължи при или над</string>
+    <string name="media_control_play_on_connect">Пускай музика при свързване на колелото</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">Последен плейър</string>
+    <string name="media_control_play_hint">Само със слушалки или Bluetooth. Веднъж на каране, не след кратко прекъсване.</string>
     <string name="automation_require_external">Само със слушалки или Bluetooth</string>
     <string name="proximity_lock_title">Заключване на моноколелото</string>
     <string name="proximity_lock_enable">Заключи, когато се отдалеча</string>

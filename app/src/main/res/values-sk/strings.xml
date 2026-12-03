@@ -1642,6 +1642,10 @@
     <string name="media_control_pause_below">Pozastaviť do rýchlosti</string>
     <string name="media_control_resume">Pokračovať pri zrýchlení</string>
     <string name="media_control_resume_above">Pokračovať od rýchlosti</string>
+    <string name="media_control_play_on_connect">Prehrať hudbu po pripojení kolesa</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">Posledný prehrávač</string>
+    <string name="media_control_play_hint">Len so slúchadlami alebo Bluetooth. Raz za jazdu, nie po krátkom výpadku.</string>
     <string name="automation_require_external">Len so slúchadlami alebo Bluetooth</string>
     <string name="proximity_lock_title">Zámok kolesa</string>
     <string name="proximity_lock_enable">Zamknúť, keď odídem</string>

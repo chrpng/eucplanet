@@ -1166,6 +1166,10 @@
     <string name="media_control_pause_below">Bu hızda veya altında duraklat</string>
     <string name="media_control_resume">Hızlanınca devam et</string>
     <string name="media_control_resume_above">Bu hızda veya üstünde devam et</string>
+    <string name="media_control_play_on_connect">Teker bağlanınca müzik çal</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">Son kullanılan oynatıcı</string>
+    <string name="media_control_play_hint">Yalnızca kulaklık veya Bluetooth. Sürüş başına bir kez, kısa kopmadan sonra değil.</string>
     <string name="automation_require_external">Yalnızca kulaklık veya Bluetooth\'ta</string>
     <string name="proximity_lock_title">Teker kilidi</string>
     <string name="proximity_lock_enable">Uzaklaşınca kilitle</string>

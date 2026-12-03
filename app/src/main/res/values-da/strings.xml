@@ -1169,6 +1169,10 @@
     <string name="media_control_pause_below">Pause ved eller under</string>
     <string name="media_control_resume">Genoptag når jeg sætter farten op</string>
     <string name="media_control_resume_above">Genoptag ved eller over</string>
+    <string name="media_control_play_on_connect">Afspil musik, når hjulet forbindes</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">Sidst brugte afspiller</string>
+    <string name="media_control_play_hint">Kun med hovedtelefoner eller Bluetooth. Én gang pr. tur, ikke efter et kort udfald.</string>
     <string name="automation_require_external">Kun med høretelefoner eller Bluetooth</string>
     <string name="proximity_lock_title">Hjullås</string>
     <string name="proximity_lock_enable">Lås, når jeg går væk</string>

@@ -483,6 +483,10 @@
     <string name="media_control_pause_below">在此速度或以下暂停</string>
     <string name="media_control_resume">加速时恢复</string>
     <string name="media_control_resume_above">在此速度或以上恢复</string>
+    <string name="media_control_play_on_connect">独轮车连接时播放音乐</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">上次使用的播放器</string>
+    <string name="media_control_play_hint">仅限耳机或蓝牙。每次骑行一次，短暂断连后不会重播。</string>
     <string name="automation_require_external">仅限耳机或蓝牙</string>
     <string name="proximity_lock_title">独轮车锁定</string>
     <string name="proximity_lock_enable">走远时锁定</string>

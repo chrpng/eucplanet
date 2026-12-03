@@ -1170,6 +1170,10 @@
     <string name="media_control_pause_below">Pausar al bajar a</string>
     <string name="media_control_resume">Reanudar al acelerar</string>
     <string name="media_control_resume_above">Reanudar al subir a</string>
+    <string name="media_control_play_on_connect">Reproducir música al conectar la rueda</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">Último reproductor</string>
+    <string name="media_control_play_hint">Solo con auriculares o Bluetooth. Una vez por ruta, no tras un corte breve.</string>
     <string name="automation_require_external">Solo con auriculares o Bluetooth</string>
     <string name="proximity_lock_title">Bloqueo de rueda</string>
     <string name="proximity_lock_enable">Bloquear al alejarme</string>

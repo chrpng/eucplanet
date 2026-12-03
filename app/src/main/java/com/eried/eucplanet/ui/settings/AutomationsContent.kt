@@ -59,6 +59,7 @@ import com.eried.eucplanet.service.AUTO_VOLUME_MAX_MULTIPLIER
 import com.eried.eucplanet.service.encodeVolumeCurve
 import com.eried.eucplanet.service.parseVolumeCurve
 import com.eried.eucplanet.service.pchipInterpolate
+import com.eried.eucplanet.data.model.MediaControlSettings
 import com.eried.eucplanet.data.model.ProximityLockSettings
 import com.eried.eucplanet.ui.theme.FieldNotchLabel
 import com.eried.eucplanet.ui.theme.themedSegmentedColors
@@ -268,9 +269,49 @@ fun AutomationsContent(
         Spacer(Modifier.height(8.dp))
 
         // --- Media control Section ---
-        BringIntoViewSection(expanded = settings.mediaControl.pauseEnabled || settings.mediaControl.resumeEnabled) {
+        BringIntoViewSection(expanded = settings.mediaControl.pauseEnabled ||
+            settings.mediaControl.resumeEnabled || settings.mediaControl.playOnConnect) {
         Text(stringResource(R.string.media_control_title), style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.primary)
+
+        // Play when the wheel connects
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(stringResource(R.string.media_control_play_on_connect),
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.weight(1f))
+            Switch(checked = settings.mediaControl.playOnConnect,
+                onCheckedChange = { viewModel.updateMediaPlayOnConnect(it) },
+                colors = themedSwitchColors(),)
+        }
+        if (settings.mediaControl.playOnConnect) {
+            val playTargets = listOf(
+                MediaControlSettings.SPOTIFY_PACKAGE to stringResource(R.string.media_control_play_spotify),
+                MediaControlSettings.LAST_PLAYER to stringResource(R.string.media_control_play_last_player),
+            )
+            Box(modifier = Modifier.fillMaxWidth().padding(top = 9.dp)) {
+                SingleChoiceSegmentedButtonRow(
+                    modifier = Modifier.fillMaxWidth().height(56.dp)
+                ) {
+                    playTargets.forEachIndexed { index, (pkg, label) ->
+                        SegmentedButton(
+                            modifier = Modifier.fillMaxHeight(),
+                            selected = pkg == settings.mediaControl.playTargetPackage,
+                            onClick = { viewModel.updateMediaPlayTarget(pkg) },
+                            shape = SegmentedButtonDefaults.itemShape(
+                                index, playTargets.size,
+                                baseShape = RoundedCornerShape(12.dp)
+                            ),
+                            colors = themedSegmentedColors(),
+                        ) { Text(label) }
+                    }
+                }
+            }
+            HintText(stringResource(R.string.media_control_play_hint))
+        }
 
         // Pause when slow
         Row(

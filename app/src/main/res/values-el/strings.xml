@@ -1596,6 +1596,10 @@
     <string name="media_control_pause_below">Παύση μέχρι και</string>
     <string name="media_control_resume">Συνέχιση όταν επιταχύνω</string>
     <string name="media_control_resume_above">Συνέχιση από</string>
+    <string name="media_control_play_on_connect">Αναπαραγωγή μουσικής όταν συνδεθεί ο τροχός</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">Τελευταία εφαρμογή</string>
+    <string name="media_control_play_hint">Μόνο με ακουστικά ή Bluetooth. Μία φορά ανά διαδρομή, όχι μετά από σύντομη διακοπή.</string>
     <string name="automation_require_external">Μόνο με ακουστικά ή Bluetooth</string>
     <string name="proximity_lock_title">Κλείδωμα μονότροχου</string>
     <string name="proximity_lock_enable">Κλείδωμα όταν απομακρύνομαι</string>

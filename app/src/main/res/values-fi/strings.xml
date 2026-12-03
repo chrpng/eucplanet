@@ -1476,6 +1476,10 @@
     <string name="media_control_pause_below">Keskeytä, kun enintään</string>
     <string name="media_control_resume">Jatka, kun kiihdytän</string>
     <string name="media_control_resume_above">Jatka, kun vähintään</string>
+    <string name="media_control_play_on_connect">Toista musiikkia, kun pyörä yhdistyy</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">Viimeksi käytetty soitin</string>
+    <string name="media_control_play_hint">Vain kuulokkeilla tai Bluetoothilla. Kerran ajoa kohti, ei lyhyen katkon jälkeen.</string>
     <string name="automation_require_external">Vain kuulokkeilla tai Bluetoothilla</string>
     <string name="proximity_lock_title">Yksipyöräisen lukitus</string>
     <string name="proximity_lock_enable">Lukitse, kun kävelen pois</string>

@@ -207,6 +207,7 @@ class AutomationManager(
         evaluateVolume(settings)
         evaluateBeepVolume(settings)
         val mc = settings.mediaControl
+        evaluatePlayOnConnect(settings, connectedNow, lockedDown)
         if (!lockedDown && (mc.pauseEnabled || mc.resumeEnabled)) evaluateMediaControl(settings)
         // lockEnabled is the whole feature's switch; unlockEnabled is a
         // sub-option of it, and the settings screen only draws the unlock
@@ -486,6 +487,51 @@ class AutomationManager(
      */
     @Synchronized
     fun onProximityLinkLost() = proximityLock.onLinkLost()
+
+    // --- Play on connect ---
+
+    private var playOnConnectState = PlayOnConnectPolicy.State()
+
+    /**
+     * Start the rider's music once per riding session when the wheel connects.
+     * The rules live in [PlayOnConnectPolicy]; this supplies the readings and
+     * sends the key.
+     */
+    @Synchronized
+    private fun evaluatePlayOnConnect(settings: AppSettings, connected: Boolean, lockedDown: Boolean) {
+        val mc = settings.mediaControl
+        val state = playOnConnectState
+        // Cheap checks first: the device poll is only needed while a play is due.
+        val due = connected && mc.playOnConnect && !state.done && !lockedDown
+        val step = PlayOnConnectPolicy.step(
+            state = state,
+            nowMs = System.currentTimeMillis(),
+            connected = connected,
+            enabled = mc.playOnConnect,
+            hasTarget = mc.playTargetPackage.isNotEmpty(),
+            lockedDown = lockedDown,
+            externalOutput = due && AudioOutput.isExternalActive(audioManager),
+            musicActive = (due || state.targetSentMs != 0L) && audioManager.isMusicActive,
+        )
+        playOnConnectState = step.state
+        when (step.action) {
+            PlayOnConnectPolicy.Action.PLAY_TARGET -> {
+                MediaPlayLauncher.playIn(context, mc.playTargetPackage)
+                Log.i(TAG, "Play on connect: play sent to ${mc.playTargetPackage}")
+            }
+            PlayOnConnectPolicy.Action.PLAY_ANY -> {
+                sendMediaKey(KeyEvent.KEYCODE_MEDIA_PLAY)
+                Log.i(TAG, "Play on connect: play sent to the last player")
+            }
+            PlayOnConnectPolicy.Action.NONE -> {}
+        }
+    }
+
+    /** The wheel link went down. Telemetry stops, so [evaluate] cannot see it. */
+    @Synchronized
+    fun onWheelDisconnected() {
+        playOnConnectState = PlayOnConnectPolicy.disconnected(playOnConnectState)
+    }
 }
 
 /**
