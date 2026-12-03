@@ -51,7 +51,9 @@ class V12HSVirtualWheel(
     }
 
     /** False = switched off: no replies at all. */
-    @Volatile var poweredOn = true
+    @Volatile override var poweredOn = true
+
+    override fun setPower(on: Boolean): Boolean { poweredOn = on; return true }
 
     var locked = false; private set
     var lowBeam = false; private set
