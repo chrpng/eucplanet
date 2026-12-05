@@ -516,7 +516,7 @@ class AutomationManager(
         playOnConnectState = step.state
         when (step.action) {
             PlayOnConnectPolicy.Action.PLAY_TARGET -> {
-                MediaPlayLauncher.playIn(context, mc.playTargetPackage)
+                com.eried.eucplanet.audio.MusicStarter.startIn(context, mc.playTargetPackage)
                 Log.i(TAG, "Play on connect: play sent to ${mc.playTargetPackage}")
             }
             PlayOnConnectPolicy.Action.PLAY_ANY -> {
