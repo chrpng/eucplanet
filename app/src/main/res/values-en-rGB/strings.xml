@@ -1683,6 +1683,10 @@
     <string name="media_control_pause_below">Pause at or below</string>
     <string name="media_control_resume">Resume when I speed up</string>
     <string name="media_control_resume_above">Resume at or above</string>
+    <string name="media_control_play_on_connect">Play music when the wheel connects</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">Last used player</string>
+    <string name="media_control_play_hint">Headphones or Bluetooth only. Once per ride, not after a short dropout.</string>
     <string name="automation_require_external">Only on headphones or Bluetooth</string>
     <string name="proximity_lock_title">Wheel lock</string>
     <string name="proximity_lock_enable">Lock when I walk away</string>

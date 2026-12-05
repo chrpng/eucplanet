@@ -570,6 +570,7 @@ class WheelService : LifecycleService() {
                             // disconnect so it isn't left turned down.
                             automationManager.restoreBaselineVolume()
                             automationManager.resetMediaControl()
+                            automationManager.onWheelDisconnected()
                             automationManager.onProximityLinkLost()
                             // Drop the run in flight so the gap until the next
                             // sample cannot be read as one very slow step. The

@@ -1476,6 +1476,10 @@
     <string name="media_control_pause_below">Szüneteltetés ennél vagy alatta</string>
     <string name="media_control_resume">Folytatás gyorsításkor</string>
     <string name="media_control_resume_above">Folytatás ennél vagy felette</string>
+    <string name="media_control_play_on_connect">Zene indítása a kerék csatlakozásakor</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">Utoljára használt lejátszó</string>
+    <string name="media_control_play_hint">Csak fejhallgatóval vagy Bluetooth-szal. Menetenként egyszer, rövid kiesés után nem.</string>
     <string name="automation_require_external">Csak fejhallgatón vagy Bluetoothon</string>
     <string name="proximity_lock_title">Egykerekű zárolása</string>
     <string name="proximity_lock_enable">Zárolás, ha elsétálok</string>

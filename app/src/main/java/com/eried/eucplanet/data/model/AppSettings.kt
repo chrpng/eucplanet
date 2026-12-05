@@ -1116,7 +1116,27 @@ data class MediaControlSettings(
     // (headphones / Bluetooth / wired / USB), never the phone speaker. Pausing is
     // never gated on the route. Only meaningful with resume on. On by default.
     val requireExternalOutput: Boolean = true,
-)
+    // Start music once when the wheel connects, on headphones or Bluetooth
+    // only (see PlayOnConnectPolicy). Off by default.
+    val playOnConnect: Boolean = false,
+    // Player to start: an app package, or blank for whichever player Android
+    // last used.
+    val playTargetPackage: String = SPOTIFY_PACKAGE,
+) {
+    companion object {
+        const val SPOTIFY_PACKAGE = "com.spotify.music"
+        const val LAST_PLAYER = ""
+        private val PACKAGE_RE = Regex("^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+$")
+
+        /** Blank, or something shaped like an Android package name; anything else is reset. */
+        fun cleanTarget(raw: String?, fallback: String): String = when {
+            raw == null -> fallback
+            raw.isEmpty() -> LAST_PLAYER
+            raw.length <= 200 && PACKAGE_RE.matches(raw) -> raw
+            else -> fallback
+        }
+    }
+}
 
 /** Live location share. Feature-local, nested so AppSettings.copy() stays under the dex 255-arg limit. */
 data class ShareSettings(

@@ -1165,6 +1165,10 @@
     <string name="media_control_pause_below">Pausieren bei oder unter</string>
     <string name="media_control_resume">Weiter, wenn ich schneller werde</string>
     <string name="media_control_resume_above">Fortsetzen bei oder über</string>
+    <string name="media_control_play_on_connect">Musik abspielen, wenn das Rad verbunden ist</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">Zuletzt genutzter Player</string>
+    <string name="media_control_play_hint">Nur mit Kopfhörern oder Bluetooth. Einmal pro Fahrt, nicht nach kurzem Abbruch.</string>
     <string name="automation_require_external">Nur über Kopfhörer oder Bluetooth</string>
     <string name="proximity_lock_title">Wheel-Sperre</string>
     <string name="proximity_lock_enable">Sperren, wenn ich weggehe</string>

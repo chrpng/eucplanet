@@ -1,15 +1,14 @@
-# m1-reconnect (chrpng fork)
+# m2-play-on-connect (chrpng fork)
 
-Fork of eried/eucplanet, based on its `main`, stacked on `m1-v12-sim`. Adds
-reconnect after a wheel power cycle to the simulator, with tests.
+Fork of eried/eucplanet, based on its `main`. Starts the rider's music when
+the wheel connects.
 
 ## Worked on
 
-- Simulated V12 HS (Service Mode, scan screen "Simulate"): live data, light, horn, speed limits, lock and unlock, built from the app's V12 layouts.
-- Journey test: connect, model detection, live data, dashboard controls, lock with the auth step, wheel switched off.
-- A simulated wheel can be switched off and on: the app sees the drop, hunts for the wheel, and reconnects on its own. Covered by an on-device test.
+- Settings, Automations, Music control: "Play music when the wheel connects", with Spotify or the last used player. Off by default.
+- Plays once per ride, only on headphones or Bluetooth, not while music is already on, not during Legal Mode lockdown, and not again after a short dropout.
 
 ## Please test
 
-- **Anyone with Service Mode on:** connect to "Virtual InMotion V12 HS", check that speed, battery and temperatures move, then try light, horn and lock.
-- **V12 HS riders:** switch the real wheel off and on while connected. The app should reconnect without a tap, like the simulator does in the test.
+- **Spotify riders:** turn it on, connect headphones, then power on the wheel. Spotify should start within a few seconds, even if it was closed.
+- **Everyone:** switch the wheel off and on mid-ride after pausing. The music should stay paused.

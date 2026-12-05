@@ -734,6 +734,14 @@ class SettingsViewModel(
         update { copy(mediaControl = mediaControl.copy(resumeAboveKmh = v.coerceIn(2, 80))) }
     fun updateMediaRequireExternalOutput(v: Boolean) =
         update { copy(mediaControl = mediaControl.copy(requireExternalOutput = v)) }
+    fun updateMediaPlayOnConnect(v: Boolean) =
+        update { copy(mediaControl = mediaControl.copy(playOnConnect = v)) }
+    fun updateMediaPlayTarget(pkg: String) = update {
+        copy(mediaControl = mediaControl.copy(
+            playTargetPackage = com.eried.eucplanet.data.model.MediaControlSettings.cleanTarget(
+                pkg, mediaControl.playTargetPackage)
+        ))
+    }
 
     // Proximity lock (Bluetooth-signal auto lock / unlock)
     fun updateProxLockEnabled(v: Boolean) = update { copy(proximityLock = proximityLock.copy(lockEnabled = v)) }

@@ -1598,6 +1598,10 @@
     <string name="media_control_pause_below">Pausar até</string>
     <string name="media_control_resume">Retomar quando acelerar</string>
     <string name="media_control_resume_above">Retomar a partir de</string>
+    <string name="media_control_play_on_connect">Tocar música quando a roda ligar</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">Último leitor usado</string>
+    <string name="media_control_play_hint">Só com auscultadores ou Bluetooth. Uma vez por volta, não após uma falha breve.</string>
     <string name="automation_require_external">Só com auscultadores ou Bluetooth</string>
     <string name="proximity_lock_title">Bloqueio da roda</string>
     <string name="proximity_lock_enable">Bloquear quando me afasto</string>

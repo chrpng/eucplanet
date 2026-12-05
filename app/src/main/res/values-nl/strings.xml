@@ -1169,6 +1169,10 @@
     <string name="media_control_pause_below">Pauzeren op of onder</string>
     <string name="media_control_resume">Hervatten als ik sneller ga</string>
     <string name="media_control_resume_above">Hervatten op of boven</string>
+    <string name="media_control_play_on_connect">Muziek afspelen als het wiel verbindt</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">Laatst gebruikte speler</string>
+    <string name="media_control_play_hint">Alleen met koptelefoon of Bluetooth. Eén keer per rit, niet na een korte onderbreking.</string>
     <string name="automation_require_external">Alleen bij koptelefoon of Bluetooth</string>
     <string name="proximity_lock_title">Wielvergrendeling</string>
     <string name="proximity_lock_enable">Vergrendelen als ik wegloop</string>

@@ -3,6 +3,7 @@ package com.eried.eucplanet.data.store
 import com.eried.eucplanet.data.model.BatteryPercentSettings
 import com.eried.eucplanet.data.model.HudDisplaySettings
 import com.eried.eucplanet.data.model.ProximityLockSettings
+import com.eried.eucplanet.data.model.MediaControlSettings
 import com.eried.eucplanet.data.model.ApplyWhenIds
 import com.eried.eucplanet.data.model.AppSettings
 import com.eried.eucplanet.data.model.HudDiscoveryMode
@@ -167,6 +168,8 @@ object SettingsJson {
             put("resumeEnabled", s.mediaControl.resumeEnabled)
             put("resumeAboveKmh", s.mediaControl.resumeAboveKmh)
             put("requireExternalOutput", s.mediaControl.requireExternalOutput)
+            put("playOnConnect", s.mediaControl.playOnConnect)
+            put("playTargetPackage", s.mediaControl.playTargetPackage)
         })
         put("share", JSONObject().apply {
             put("trailMinutes", s.share.trailMinutes); put("shareStatsDefault", s.share.shareStatsDefault)
@@ -610,6 +613,11 @@ object SettingsJson {
                 resumeAboveKmh = m.optInt("resumeAboveKmh", base.mediaControl.resumeAboveKmh),
                 requireExternalOutput = m.optBoolean(
                     "requireExternalOutput", base.mediaControl.requireExternalOutput
+                ),
+                playOnConnect = m.optBoolean("playOnConnect", base.mediaControl.playOnConnect),
+                playTargetPackage = MediaControlSettings.cleanTarget(
+                    if (m.has("playTargetPackage")) m.optString("playTargetPackage") else null,
+                    base.mediaControl.playTargetPackage,
                 ),
             )
         } ?: base.mediaControl,

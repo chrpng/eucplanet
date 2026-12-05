@@ -1165,6 +1165,10 @@
     <string name="media_control_pause_below">Pausa vid eller under</string>
     <string name="media_control_resume">Återuppta när jag ökar farten</string>
     <string name="media_control_resume_above">Återuppta vid eller över</string>
+    <string name="media_control_play_on_connect">Spela musik när hjulet ansluts</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">Senast använda spelare</string>
+    <string name="media_control_play_hint">Bara med hörlurar eller Bluetooth. En gång per tur, inte efter ett kort avbrott.</string>
     <string name="automation_require_external">Endast med hörlurar eller Bluetooth</string>
     <string name="proximity_lock_title">Hjullås</string>
     <string name="proximity_lock_enable">Lås när jag går iväg</string>

@@ -1478,6 +1478,10 @@
     <string name="media_control_pause_below">Pozastavit při nebo pod</string>
     <string name="media_control_resume">Pokračovat, když zrychlím</string>
     <string name="media_control_resume_above">Pokračovat při nebo nad</string>
+    <string name="media_control_play_on_connect">Přehrát hudbu po připojení kola</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">Poslední přehrávač</string>
+    <string name="media_control_play_hint">Jen se sluchátky nebo Bluetooth. Jednou za jízdu, ne po krátkém výpadku.</string>
     <string name="automation_require_external">Jen na sluchátkách nebo Bluetooth</string>
     <string name="proximity_lock_title">Zámek monokola</string>
     <string name="proximity_lock_enable">Zamknout, když se vzdálím</string>

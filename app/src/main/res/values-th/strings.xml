@@ -1551,6 +1551,10 @@
     <string name="media_control_pause_below">หยุดที่หรือต่ำกว่า</string>
     <string name="media_control_resume">เล่นต่อเมื่อฉันเร่ง</string>
     <string name="media_control_resume_above">เล่นต่อที่หรือสูงกว่า</string>
+    <string name="media_control_play_on_connect">เล่นเพลงเมื่อล้อเชื่อมต่อ</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">เครื่องเล่นล่าสุด</string>
+    <string name="media_control_play_hint">เฉพาะหูฟังหรือบลูทูธ ครั้งเดียวต่อการขี่ ไม่เล่นซ้ำหลังหลุดสั้นๆ</string>
     <string name="automation_require_external">เฉพาะหูฟังหรือบลูทูธ</string>
     <string name="proximity_lock_title">ล็อกล้อ</string>
     <string name="proximity_lock_enable">ล็อกเมื่อฉันเดินห่างออกไป</string>

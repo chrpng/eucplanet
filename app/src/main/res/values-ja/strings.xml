@@ -1165,6 +1165,10 @@
     <string name="media_control_pause_below">この速度以下で一時停止</string>
     <string name="media_control_resume">加速したら再開</string>
     <string name="media_control_resume_above">この速度以上で再開</string>
+    <string name="media_control_play_on_connect">ホイール接続時に音楽を再生</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">最後に使ったプレーヤー</string>
+    <string name="media_control_play_hint">ヘッドホンまたはBluetoothのみ。1回の走行につき1回、短い切断後は再生しません。</string>
     <string name="automation_require_external">ヘッドフォンか Bluetooth 接続時のみ</string>
     <string name="proximity_lock_title">ホイールロック</string>
     <string name="proximity_lock_enable">離れたらロック</string>

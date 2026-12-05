@@ -1171,6 +1171,10 @@
     <string name="media_control_pause_below">Пауза на этой скорости или ниже</string>
     <string name="media_control_resume">Возобновлять при разгоне</string>
     <string name="media_control_resume_above">Возобновлять на этой скорости или выше</string>
+    <string name="media_control_play_on_connect">Включать музыку при подключении колеса</string>
+    <string name="media_control_play_spotify">Spotify</string>
+    <string name="media_control_play_last_player">Последний плеер</string>
+    <string name="media_control_play_hint">Только наушники или Bluetooth. Один раз за поездку, не после короткого обрыва.</string>
     <string name="automation_require_external">Только через наушники или Bluetooth</string>
     <string name="proximity_lock_title">Блокировка моноколеса</string>
     <string name="proximity_lock_enable">Блокировать, когда отхожу</string>
