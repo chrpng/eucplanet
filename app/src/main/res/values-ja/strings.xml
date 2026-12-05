@@ -669,6 +669,10 @@
     <string name="auto_record_start_in_motion_caption">動き始めると記録を開始し、停止が続くと自動で終了します。次に走り出すと再び開始します。</string>
     <string name="auto_record_stop_idle_seconds">終了までの停止時間</string>
     <string name="auto_connect_on_start">起動時に自動接続</string>
+    <string name="wake_on_power">ホイールの電源オンで接続</string>
+    <string name="wake_on_power_hint">Androidがアプリを最後のホイールと一度ペアリングします。ホイールの電源を入れて近くに置いてください。</string>
+    <string name="wake_on_power_no_wheel">先にホイールに一度接続してください。</string>
+    <string name="wake_on_power_failed">ペアリングに失敗しました。ホイールを近くで起動して再試行してください。</string>
     <string name="wheel_name_display">ホイール名</string>
     <string name="wheel_name_none">なし</string>
     <string name="wheel_name_model">名前</string>

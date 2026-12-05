@@ -669,6 +669,10 @@
     <string name="auto_record_start_in_motion_caption">Запускается при движении, останавливается при простое и включается снова, когда вы поедете.</string>
     <string name="auto_record_stop_idle_seconds">Остановка после простоя</string>
     <string name="auto_connect_on_start">Автоматически подключаться</string>
+    <string name="wake_on_power">Подключаться при включении колеса</string>
+    <string name="wake_on_power_hint">Android один раз связывает приложение с последним колесом. Держите колесо включённым и рядом.</string>
+    <string name="wake_on_power_no_wheel">Сначала подключитесь к колесу.</string>
+    <string name="wake_on_power_failed">Не удалось связать. Включите колесо рядом и повторите.</string>
     <string name="wheel_name_display">Название моноколеса</string>
     <string name="wheel_name_none">Нет</string>
     <string name="wheel_name_model">Название</string>

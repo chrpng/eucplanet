@@ -669,6 +669,10 @@
     <string name="auto_record_start_in_motion_caption">Empieza al moverte, se detiene tras un rato inactivo y vuelve a empezar cuando te mueves de nuevo.</string>
     <string name="auto_record_stop_idle_seconds">Detener si no te mueves por</string>
     <string name="auto_connect_on_start">Conectar automáticamente al iniciar</string>
+    <string name="wake_on_power">Conectar al encender la rueda</string>
+    <string name="wake_on_power_hint">Android vincula la app con tu última rueda una vez. Mantén la rueda encendida y cerca.</string>
+    <string name="wake_on_power_no_wheel">Conéctate primero a tu rueda.</string>
+    <string name="wake_on_power_failed">Falló la vinculación. Enciende la rueda cerca e inténtalo de nuevo.</string>
     <string name="wheel_name_display">Nombre de la rueda</string>
     <string name="wheel_name_none">Ninguno</string>
     <string name="wheel_name_model">Nombre</string>

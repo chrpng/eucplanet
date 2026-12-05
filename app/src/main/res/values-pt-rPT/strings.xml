@@ -874,6 +874,10 @@
     <string name="auto_record_mode_connected">Ligada</string>
     <string name="auto_record_mode_riding">Ao andar</string>
     <string name="auto_connect_on_start">Ligar ao iniciar</string>
+    <string name="wake_on_power">Ligar quando a roda for ligada</string>
+    <string name="wake_on_power_hint">O Android emparelha a app com a sua última roda uma vez. Mantenha a roda ligada e perto.</string>
+    <string name="wake_on_power_no_wheel">Ligue-se primeiro uma vez à sua roda.</string>
+    <string name="wake_on_power_failed">Falha ao emparelhar. Ligue a roda por perto e tente de novo.</string>
     <string name="wheel_name_display">Nome da roda</string>
     <string name="wheel_name_none">Nenhum</string>
     <string name="wheel_name_model">Nome</string>

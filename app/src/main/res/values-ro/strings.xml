@@ -809,6 +809,10 @@
     <string name="auto_record_mode_connected">La conectare</string>
     <string name="auto_record_mode_riding">În timpul mersului</string>
     <string name="auto_connect_on_start">Conectare automată la pornire</string>
+    <string name="wake_on_power">Conectare la pornirea roții</string>
+    <string name="wake_on_power_hint">Android asociază o dată aplicația cu ultima roată. Ține roata pornită și aproape.</string>
+    <string name="wake_on_power_no_wheel">Conectează-te mai întâi o dată la roată.</string>
+    <string name="wake_on_power_failed">Asocierea a eșuat. Pornește roata aproape și încearcă din nou.</string>
     <string name="wheel_name_display">Numele monociclului</string>
     <string name="wheel_name_none">Niciunul</string>
     <string name="wheel_name_model">Nume</string>

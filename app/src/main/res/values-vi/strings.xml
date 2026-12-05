@@ -851,6 +851,10 @@
     <string name="auto_record_mode_connected">Khi kết nối</string>
     <string name="auto_record_mode_riding">Khi đang chạy</string>
     <string name="auto_connect_on_start">Tự kết nối khi khởi động</string>
+    <string name="wake_on_power">Kết nối khi bật bánh xe</string>
+    <string name="wake_on_power_hint">Android ghép nối ứng dụng với bánh xe gần nhất một lần. Giữ bánh xe bật và ở gần.</string>
+    <string name="wake_on_power_no_wheel">Hãy kết nối với bánh xe một lần trước.</string>
+    <string name="wake_on_power_failed">Ghép nối thất bại. Bật bánh xe ở gần và thử lại.</string>
     <string name="wheel_name_display">Tên xe</string>
     <string name="wheel_name_none">Không</string>
     <string name="wheel_name_model">Tên</string>

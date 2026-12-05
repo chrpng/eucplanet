@@ -851,6 +851,10 @@
     <string name="auto_record_mode_connected">Terhubung</string>
     <string name="auto_record_mode_riding">Saat berkendara</string>
     <string name="auto_connect_on_start">Hubungkan otomatis saat mulai</string>
+    <string name="wake_on_power">Hubungkan saat roda dinyalakan</string>
+    <string name="wake_on_power_hint">Android memasangkan aplikasi dengan roda terakhir sekali. Biarkan roda menyala dan dekat.</string>
+    <string name="wake_on_power_no_wheel">Hubungkan ke roda Anda sekali dulu.</string>
+    <string name="wake_on_power_failed">Pemasangan gagal. Nyalakan roda di dekat Anda dan coba lagi.</string>
     <string name="wheel_name_display">Nama EUC</string>
     <string name="wheel_name_none">Tidak ada</string>
     <string name="wheel_name_model">Nama</string>

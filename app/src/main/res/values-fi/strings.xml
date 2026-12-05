@@ -809,6 +809,10 @@
     <string name="auto_record_mode_connected">Yhdistettäessä</string>
     <string name="auto_record_mode_riding">Ajettaessa</string>
     <string name="auto_connect_on_start">Automaattiyhteys käynnistyksessä</string>
+    <string name="wake_on_power">Yhdistä, kun pyörä käynnistyy</string>
+    <string name="wake_on_power_hint">Android yhdistää sovelluksen viimeisimpään pyörään kerran. Pidä pyörä päällä ja lähellä.</string>
+    <string name="wake_on_power_no_wheel">Yhdistä ensin pyörääsi kerran.</string>
+    <string name="wake_on_power_failed">Yhdistäminen epäonnistui. Käynnistä pyörä lähellä ja yritä uudelleen.</string>
     <string name="wheel_name_display">Yksipyöräisen nimi</string>
     <string name="wheel_name_none">Ei mitään</string>
     <string name="wheel_name_model">Nimi</string>

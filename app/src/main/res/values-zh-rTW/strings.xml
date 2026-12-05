@@ -669,6 +669,10 @@
     <string name="auto_record_start_in_motion_caption">移動時開始，閒置後自動停止，再次移動時重新開始。</string>
     <string name="auto_record_stop_idle_seconds">閒置多久後停止</string>
     <string name="auto_connect_on_start">啟動時自動連線</string>
+    <string name="wake_on_power">獨輪車開機時連線</string>
+    <string name="wake_on_power_hint">Android 會將應用程式與上次的獨輪車配對一次。請保持獨輪車開機並靠近。</string>
+    <string name="wake_on_power_no_wheel">請先連線一次你的獨輪車。</string>
+    <string name="wake_on_power_failed">配對失敗。請在附近開啟獨輪車後重試。</string>
     <string name="wheel_name_display">獨輪車名稱</string>
     <string name="wheel_name_none">無</string>
     <string name="wheel_name_model">名稱</string>

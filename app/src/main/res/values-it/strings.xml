@@ -242,6 +242,10 @@
     <string name="auto_record_start_in_motion_caption">Parte quando ti muovi, si ferma quando resti fermo, riparte quando ti rimetti in moto.</string>
     <string name="auto_record_stop_idle_seconds">Ferma dopo inattività di</string>
     <string name="auto_connect_on_start">Connessione automatica all\'avvio</string>
+    <string name="wake_on_power">Connetti all\'accensione della ruota</string>
+    <string name="wake_on_power_hint">Android associa una volta l\'app alla tua ultima ruota. Tieni la ruota accesa e vicina.</string>
+    <string name="wake_on_power_no_wheel">Connettiti prima una volta alla tua ruota.</string>
+    <string name="wake_on_power_failed">Associazione non riuscita. Accendi la ruota vicino e riprova.</string>
     <string name="wheel_name_display">Nome ruota</string>
     <string name="wheel_name_none">Nessuno</string>
     <string name="wheel_name_model">Nome</string>

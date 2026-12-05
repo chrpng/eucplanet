@@ -809,6 +809,10 @@
     <string name="auto_record_mode_connected">Při připojení</string>
     <string name="auto_record_mode_riding">Při jízdě</string>
     <string name="auto_connect_on_start">Automatické připojení při startu</string>
+    <string name="wake_on_power">Připojit po zapnutí kola</string>
+    <string name="wake_on_power_hint">Android jednou spáruje aplikaci s posledním kolem. Nechte kolo zapnuté a poblíž.</string>
+    <string name="wake_on_power_no_wheel">Nejdřív se ke kolu jednou připojte.</string>
+    <string name="wake_on_power_failed">Párování selhalo. Zapněte kolo poblíž a zkuste to znovu.</string>
     <string name="wheel_name_display">Název monokola</string>
     <string name="wheel_name_none">Žádný</string>
     <string name="wheel_name_model">Název</string>

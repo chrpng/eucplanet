@@ -925,6 +925,10 @@
     <string name="auto_record_mode_connected">Connected</string>
     <string name="auto_record_mode_riding">When riding</string>
     <string name="auto_connect_on_start">Auto-connect on start</string>
+    <string name="wake_on_power">Connect when the wheel powers on</string>
+    <string name="wake_on_power_hint">Android pairs the app with your last wheel once. Keep the wheel on and nearby.</string>
+    <string name="wake_on_power_no_wheel">Connect to your wheel once first.</string>
+    <string name="wake_on_power_failed">Pairing failed. Turn the wheel on nearby and try again.</string>
     <string name="wheel_name_display">Wheel name</string>
     <string name="wheel_name_none">None</string>
     <string name="wheel_name_model">Name</string>
