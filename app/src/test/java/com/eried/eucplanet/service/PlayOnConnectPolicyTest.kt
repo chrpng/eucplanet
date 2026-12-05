@@ -129,6 +129,12 @@ class PlayOnConnectPolicyTest {
         assertTrue(r.actions.isEmpty())
     }
 
+    @Test fun theFallbackWaitsOutTheMediaBrowser() {
+        // A plain key sent while the browser is still connecting could reach
+        // another app first; the fallback must outlast the connect timeout.
+        assertTrue(FALLBACK_MS > com.eried.eucplanet.audio.MusicStarter.MUSIC_BROWSER_CONNECT_MS + 1_000)
+    }
+
     @Test fun nothingHappensWhileDisconnected() {
         val r = Rider()
         r.ride(60_000L, connected = false)
