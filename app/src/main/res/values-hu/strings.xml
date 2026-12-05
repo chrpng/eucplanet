@@ -809,6 +809,10 @@
     <string name="auto_record_mode_connected">Csatlakozáskor</string>
     <string name="auto_record_mode_riding">Menet közben</string>
     <string name="auto_connect_on_start">Automatikus csatlakozás induláskor</string>
+    <string name="wake_on_power">Csatlakozás a kerék bekapcsolásakor</string>
+    <string name="wake_on_power_hint">Az Android egyszer párosítja az appot az utolsó kerékkel. Tartsd a kereket bekapcsolva és közel.</string>
+    <string name="wake_on_power_no_wheel">Először csatlakozz egyszer a kerékhez.</string>
+    <string name="wake_on_power_failed">A párosítás sikertelen. Kapcsold be a kereket a közelben, és próbáld újra.</string>
     <string name="wheel_name_display">Egykerekű neve</string>
     <string name="wheel_name_none">Nincs</string>
     <string name="wheel_name_model">Név</string>

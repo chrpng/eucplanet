@@ -669,6 +669,10 @@
     <string name="auto_record_start_in_motion_caption">Começa ao se mover, para após inatividade e recomeça quando você se move de novo.</string>
     <string name="auto_record_stop_idle_seconds">Parar após inatividade de</string>
     <string name="auto_connect_on_start">Conectar automaticamente ao iniciar</string>
+    <string name="wake_on_power">Conectar quando a roda ligar</string>
+    <string name="wake_on_power_hint">O Android pareia o app com sua última roda uma vez. Deixe a roda ligada e por perto.</string>
+    <string name="wake_on_power_no_wheel">Conecte-se à sua roda uma vez primeiro.</string>
+    <string name="wake_on_power_failed">Falha no pareamento. Ligue a roda por perto e tente de novo.</string>
     <string name="wheel_name_display">Nome da roda</string>
     <string name="wheel_name_none">Nenhum</string>
     <string name="wheel_name_model">Nome</string>

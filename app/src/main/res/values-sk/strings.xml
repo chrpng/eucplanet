@@ -893,6 +893,10 @@
     <string name="auto_record_mode_connected">Po pripojení</string>
     <string name="auto_record_mode_riding">Počas jazdy</string>
     <string name="auto_connect_on_start">Automaticky pripojiť pri štarte</string>
+    <string name="wake_on_power">Pripojiť po zapnutí kolesa</string>
+    <string name="wake_on_power_hint">Android raz spáruje aplikáciu s posledným kolesom. Nechajte koleso zapnuté a nablízku.</string>
+    <string name="wake_on_power_no_wheel">Najprv sa ku kolesu raz pripojte.</string>
+    <string name="wake_on_power_failed">Párovanie zlyhalo. Zapnite koleso nablízku a skúste to znova.</string>
     <string name="wheel_name_display">Názov kolesa</string>
     <string name="wheel_name_none">Žiadny</string>
     <string name="wheel_name_model">Názov</string>

@@ -669,6 +669,10 @@
     <string name="auto_record_start_in_motion_caption">Startet bei Bewegung, stoppt nach Stillstand, läuft bei der nächsten Fahrt wieder an.</string>
     <string name="auto_record_stop_idle_seconds">Stoppen nach Stillstand von</string>
     <string name="auto_connect_on_start">Beim Start verbinden</string>
+    <string name="wake_on_power">Verbinden, wenn das Rad eingeschaltet wird</string>
+    <string name="wake_on_power_hint">Android koppelt die App einmal mit deinem letzten Rad. Rad eingeschaltet und in der Nähe lassen.</string>
+    <string name="wake_on_power_no_wheel">Verbinde dich zuerst einmal mit deinem Rad.</string>
+    <string name="wake_on_power_failed">Koppeln fehlgeschlagen. Rad in der Nähe einschalten und erneut versuchen.</string>
     <string name="wheel_name_display">Wheel-Name</string>
     <string name="wheel_name_none">Keiner</string>
     <string name="wheel_name_model">Name</string>

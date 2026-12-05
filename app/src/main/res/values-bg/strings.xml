@@ -893,6 +893,10 @@
     <string name="auto_record_mode_connected">При свързване</string>
     <string name="auto_record_mode_riding">При каране</string>
     <string name="auto_connect_on_start">Автосвързване при старт</string>
+    <string name="wake_on_power">Свързване при включване на колелото</string>
+    <string name="wake_on_power_hint">Android сдвоява приложението с последното колело веднъж. Дръжте колелото включено и наблизо.</string>
+    <string name="wake_on_power_no_wheel">Първо се свържете с колелото си.</string>
+    <string name="wake_on_power_failed">Сдвояването не успя. Включете колелото наблизо и опитайте отново.</string>
     <string name="wheel_name_display">Име на моноколелото</string>
     <string name="wheel_name_none">Без</string>
     <string name="wheel_name_model">Име</string>

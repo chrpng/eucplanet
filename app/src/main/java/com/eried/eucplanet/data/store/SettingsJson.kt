@@ -3,6 +3,7 @@ package com.eried.eucplanet.data.store
 import com.eried.eucplanet.data.model.BatteryPercentSettings
 import com.eried.eucplanet.data.model.HudDisplaySettings
 import com.eried.eucplanet.data.model.ProximityLockSettings
+import com.eried.eucplanet.data.model.WakeOnPowerSettings
 import com.eried.eucplanet.data.model.MediaControlSettings
 import com.eried.eucplanet.data.model.ApplyWhenIds
 import com.eried.eucplanet.data.model.AppSettings
@@ -122,6 +123,11 @@ object SettingsJson {
         put("safetyAlarmKmh", s.safetyAlarmKmh)
         put("speedCalibrationOffsetPct", s.speedCalibrationOffsetPct)
         put("autoConnect", s.autoConnect)
+        put("wakeOnPower", JSONObject().apply {
+            put("enabled", s.wakeOnPower.enabled)
+            put("address", s.wakeOnPower.address)
+            put("associationId", s.wakeOnPower.associationId)
+        })
         put("wheelNameDisplay", s.wheelNameDisplay)
         put("voiceEnabled", s.voiceEnabled)
         put("voicePeriodicEnabled", s.voicePeriodicEnabled)
@@ -507,6 +513,16 @@ object SettingsJson {
         safetyAlarmKmh = j.optDouble("safetyAlarmKmh", base.safetyAlarmKmh.toDouble()).toFloat(),
         speedCalibrationOffsetPct = j.optDouble("speedCalibrationOffsetPct", base.speedCalibrationOffsetPct.toDouble()).toFloat(),
         autoConnect = j.optBoolean("autoConnect", base.autoConnect),
+        wakeOnPower = j.optJSONObject("wakeOnPower")?.let { w ->
+            val address = WakeOnPowerSettings.cleanAddress(w.optString("address", ""))
+            base.wakeOnPower.copy(
+                // No wheel to watch means nothing to wake for.
+                enabled = w.optBoolean("enabled", base.wakeOnPower.enabled) && address.isNotEmpty(),
+                address = address,
+                associationId = w.optInt("associationId", base.wakeOnPower.associationId)
+                    .takeIf { it >= 0 && address.isNotEmpty() } ?: -1,
+            )
+        } ?: base.wakeOnPower,
         wheelNameDisplay = j.optString("wheelNameDisplay", base.wheelNameDisplay),
         voiceEnabled = j.optBoolean("voiceEnabled", base.voiceEnabled),
         voicePeriodicEnabled = j.optBoolean("voicePeriodicEnabled", base.voicePeriodicEnabled),
