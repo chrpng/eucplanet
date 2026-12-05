@@ -47,7 +47,11 @@ class WakeOnPowerJourneyTest {
     /** Association id for [wheel], from `cmd companiondevice list`. */
     private fun associationId(): Int? = shell("cmd companiondevice list 0").lines()
         .firstOrNull { it.contains(wheel, ignoreCase = true) }
-        ?.let { Regex("""\b(?:mId|id)=(\d+)""").find(it)?.groupValues?.get(1)?.toInt() }
+        ?.let { line ->
+            // Android 14 prints "<package> <mac> <id>"; other versions "... id=<n> ...".
+            Regex("""\b(?:mId|id)=(\d+)""").find(line)?.groupValues?.get(1)?.toInt()
+                ?: line.trim().split(Regex("\\s+")).lastOrNull()?.toIntOrNull()
+        }
 
     @Before fun pair() {
         assumeTrue("needs Android 13", Build.VERSION.SDK_INT >= 33)
