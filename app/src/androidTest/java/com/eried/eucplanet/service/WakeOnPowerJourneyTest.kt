@@ -45,16 +45,20 @@ class WakeOnPowerJourneyTest {
         }
 
     /** Association id for [wheel], from `cmd companiondevice list`. */
-    private fun associationId(): Int? =
-        Regex("""id=(\d+)[^\n]*${Regex.escape(wheel)}""", RegexOption.IGNORE_CASE)
-            .find(shell("cmd companiondevice list 0"))?.groupValues?.get(1)?.toInt()
+    private fun associationId(): Int? = shell("cmd companiondevice list 0").lines()
+        .firstOrNull { it.contains(wheel, ignoreCase = true) }
+        ?.let { Regex("""\b(?:mId|id)=(\d+)""").find(it)?.groupValues?.get(1)?.toInt() }
 
     @Before fun pair() {
         assumeTrue("needs Android 13", Build.VERSION.SDK_INT >= 33)
         assumeTrue("no companion device support", WheelAssociation.supported(ctx))
         saved = runBlocking { settingsRepo.get() }
-        shell("cmd companiondevice associate 0 $pkg $wheel")
-        assertTrue("the shell could not pair a test wheel", associationId() != null)
+        val out = shell("cmd companiondevice associate 0 $pkg $wheel")
+        assertTrue(
+            "the shell could not pair a test wheel. associate said: [$out]\n" +
+                "list said: [${shell("cmd companiondevice list 0")}]",
+            associationId() != null
+        )
         assertTrue(WheelAssociation.observe(ctx, wheel))
     }
 

@@ -1897,4 +1897,11 @@ data class WakeOnPowerSettings(
         fun cleanAddress(raw: String?): String =
             raw?.trim()?.uppercase()?.takeIf { MAC_RE.matches(it) } ?: ""
     }
+
+    /** No valid wheel to watch means nothing to wake for. */
+    fun sanitized(): WakeOnPowerSettings {
+        val a = cleanAddress(address)
+        return if (a.isEmpty()) WakeOnPowerSettings()
+        else copy(address = a, associationId = associationId.coerceAtLeast(-1))
+    }
 }

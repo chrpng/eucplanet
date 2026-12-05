@@ -2,6 +2,7 @@ package com.eried.eucplanet.data
 
 import com.eried.eucplanet.data.model.AppSettings
 import com.eried.eucplanet.data.model.WakeOnPowerSettings
+import com.eried.eucplanet.data.repository.sanitized
 import com.eried.eucplanet.data.store.SettingsJson
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -28,14 +29,14 @@ class SettingsJsonWakeOnPowerTest {
         assertEquals(7, w.associationId)
     }
 
-    @Test fun aLowerCaseAddressIsNormalised() {
+    @Test fun aLowerCaseAddressIsNormalisedOnRead() {
         val j = JSONObject("""{"wakeOnPower":{"enabled":true,"address":"02:00:00:ab:cd:ef","associationId":3}}""")
-        assertEquals("02:00:00:AB:CD:EF", SettingsJson.fromJson(j).wakeOnPower.address)
+        assertEquals("02:00:00:AB:CD:EF", SettingsJson.fromJson(j).sanitized().wakeOnPower.address)
     }
 
-    @Test fun enabledWithoutAValidWheelIsSwitchedOff() {
+    @Test fun enabledWithoutAValidWheelIsSwitchedOffOnRead() {
         val j = JSONObject("""{"wakeOnPower":{"enabled":true,"address":"not a mac","associationId":3}}""")
-        val w = SettingsJson.fromJson(j).wakeOnPower
+        val w = SettingsJson.fromJson(j).sanitized().wakeOnPower
         assertFalse(w.enabled)
         assertEquals("", w.address)
         assertEquals(-1, w.associationId)

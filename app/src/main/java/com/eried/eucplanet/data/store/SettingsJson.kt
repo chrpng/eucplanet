@@ -513,14 +513,12 @@ object SettingsJson {
         safetyAlarmKmh = j.optDouble("safetyAlarmKmh", base.safetyAlarmKmh.toDouble()).toFloat(),
         speedCalibrationOffsetPct = j.optDouble("speedCalibrationOffsetPct", base.speedCalibrationOffsetPct.toDouble()).toFloat(),
         autoConnect = j.optBoolean("autoConnect", base.autoConnect),
+        // Read as stored; SettingsRepository.sanitized() checks the address.
         wakeOnPower = j.optJSONObject("wakeOnPower")?.let { w ->
-            val address = WakeOnPowerSettings.cleanAddress(w.optString("address", ""))
             base.wakeOnPower.copy(
-                // No wheel to watch means nothing to wake for.
-                enabled = w.optBoolean("enabled", base.wakeOnPower.enabled) && address.isNotEmpty(),
-                address = address,
-                associationId = w.optInt("associationId", base.wakeOnPower.associationId)
-                    .takeIf { it >= 0 && address.isNotEmpty() } ?: -1,
+                enabled = w.optBoolean("enabled", base.wakeOnPower.enabled),
+                address = w.optString("address", base.wakeOnPower.address),
+                associationId = w.optInt("associationId", base.wakeOnPower.associationId),
             )
         } ?: base.wakeOnPower,
         wheelNameDisplay = j.optString("wheelNameDisplay", base.wheelNameDisplay),
