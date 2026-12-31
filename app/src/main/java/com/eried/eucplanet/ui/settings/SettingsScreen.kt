@@ -1197,6 +1197,39 @@ private fun GeneralTab(
         // the sentence under it only said the same thing again.
         SwitchSetting(stringResource(R.string.auto_connect_on_start), settings.autoConnect) { viewModel.updateAutoConnect(it) }
 
+        // Connect when the wheel powers on: Android pairs the app with the wheel
+        // once (its own dialog) and wakes us when it advertises. Android 13+.
+        if (viewModel.wakeSupported) {
+            val wakeSnackbar = com.eried.eucplanet.ui.common.LocalSnackbar.current
+            val wakeSnackbarScope = com.eried.eucplanet.ui.common.LocalSnackbarScope.current
+            val wakeContext = androidx.compose.ui.platform.LocalContext.current
+            val wakeConfirm = rememberLauncherForActivityResult(
+                androidx.activity.result.contract.ActivityResultContracts.StartIntentSenderForResult()
+            ) { result ->
+                if (result.resultCode != android.app.Activity.RESULT_OK) viewModel.onWakeConfirmCancelled()
+            }
+            LaunchedEffect(Unit) {
+                viewModel.wakeEvents.collect { e ->
+                    when (e) {
+                        is SettingsViewModel.WakeEvent.Confirm -> runCatching {
+                            wakeConfirm.launch(
+                                androidx.activity.result.IntentSenderRequest.Builder(e.sender).build()
+                            )
+                        }.onFailure { viewModel.onWakeConfirmCancelled() }
+                        is SettingsViewModel.WakeEvent.Message ->
+                            com.eried.eucplanet.ui.common.showSnackbar(
+                                wakeSnackbar, wakeSnackbarScope, wakeContext.getString(e.res))
+                    }
+                }
+            }
+            SwitchSettingWithDesc(
+                label = stringResource(R.string.wake_on_power),
+                description = stringResource(R.string.wake_on_power_hint),
+                checked = settings.wakeOnPower.enabled,
+                onCheckedChange = { viewModel.updateWakeOnPower(it) },
+            )
+        }
+
         // How the wheel is named, and which one was last seen, folded away.
         // Both are set-once-and-forget, so they were costing height on every
         // visit for something a rider touches roughly never.

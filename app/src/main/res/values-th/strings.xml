@@ -851,6 +851,10 @@
     <string name="auto_record_mode_connected">เมื่อเชื่อมต่อ</string>
     <string name="auto_record_mode_riding">เมื่อขี่</string>
     <string name="auto_connect_on_start">เชื่อมต่ออัตโนมัติเมื่อเริ่ม</string>
+    <string name="wake_on_power">เชื่อมต่อเมื่อเปิดล้อ</string>
+    <string name="wake_on_power_hint">Android จะจับคู่แอปกับล้อล่าสุดหนึ่งครั้ง เปิดล้อไว้และอยู่ใกล้ๆ</string>
+    <string name="wake_on_power_no_wheel">เชื่อมต่อกับล้อของคุณหนึ่งครั้งก่อน</string>
+    <string name="wake_on_power_failed">จับคู่ไม่สำเร็จ เปิดล้อใกล้ๆ แล้วลองอีกครั้ง</string>
     <string name="wheel_name_display">ชื่อล้อ</string>
     <string name="wheel_name_none">ไม่มี</string>
     <string name="wheel_name_model">ชื่อ</string>

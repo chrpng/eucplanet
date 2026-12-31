@@ -874,6 +874,10 @@
     <string name="auto_record_mode_connected">Με σύνδεση</string>
     <string name="auto_record_mode_riding">Στην οδήγηση</string>
     <string name="auto_connect_on_start">Αυτόματη σύνδεση στην έναρξη</string>
+    <string name="wake_on_power">Σύνδεση όταν ανάβει ο τροχός</string>
+    <string name="wake_on_power_hint">Το Android συνδέει μία φορά την εφαρμογή με τον τελευταίο τροχό. Κρατήστε τον τροχό αναμμένο και κοντά.</string>
+    <string name="wake_on_power_no_wheel">Συνδεθείτε πρώτα μία φορά στον τροχό σας.</string>
+    <string name="wake_on_power_failed">Η σύζευξη απέτυχε. Ανάψτε τον τροχό κοντά και δοκιμάστε ξανά.</string>
     <string name="wheel_name_display">Όνομα μονότροχου</string>
     <string name="wheel_name_none">Κανένα</string>
     <string name="wheel_name_model">Όνομα</string>

@@ -170,6 +170,10 @@
     <string name="auto_record_start_in_motion_caption">开始移动时记录，静止一段时间后自动停止，再次移动时重新开始。</string>
     <string name="auto_record_stop_idle_seconds">静止多久后停止</string>
     <string name="auto_connect_on_start">启动时自动连接</string>
+    <string name="wake_on_power">独轮车开机时连接</string>
+    <string name="wake_on_power_hint">Android 会将应用与上次的独轮车配对一次。请保持独轮车开机并靠近。</string>
+    <string name="wake_on_power_no_wheel">请先连接一次你的独轮车。</string>
+    <string name="wake_on_power_failed">配对失败。请在附近打开独轮车后重试。</string>
     <string name="wheel_name_display">独轮车名称</string>
     <string name="wheel_name_none">无</string>
     <string name="wheel_name_model">名称</string>

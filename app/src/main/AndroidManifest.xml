@@ -48,6 +48,13 @@
 
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <!-- Connect when the wheel powers on (WheelAssociation / WheelPresenceService):
+         Android watches for the paired wheel and may start the wheel service
+         from the background when it appears. Android 13+ only. -->
+    <uses-permission android:name="android.permission.REQUEST_OBSERVE_COMPANION_DEVICE_PRESENCE" />
+    <uses-permission android:name="android.permission.REQUEST_COMPANION_START_FOREGROUND_SERVICES_FROM_BACKGROUND" />
+    <uses-feature android:name="android.software.companion_device_setup" android:required="false" />
+
     <!-- BLE feature requirement -->
     <uses-feature
         android:name="android.hardware.bluetooth_le"
@@ -235,6 +242,17 @@
             android:name=".service.WheelService"
             android:foregroundServiceType="connectedDevice|location"
             android:exported="false" />
+
+        <!-- Bound by Android when the paired wheel starts advertising. -->
+        <service
+            android:name=".service.WheelPresenceService"
+            android:exported="true"
+            android:permission="android.permission.BIND_COMPANION_DEVICE_SERVICE"
+            tools:targetApi="33">
+            <intent-filter>
+                <action android:name="android.companion.CompanionDeviceService" />
+            </intent-filter>
+        </service>
 
         <!-- Wear OS Data Layer: receives /euc/control messages from a paired watch. -->
         <service

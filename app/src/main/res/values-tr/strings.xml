@@ -669,6 +669,10 @@
     <string name="auto_record_start_in_motion_caption">Hareket edince başlar, hareketsiz kalınca otomatik durur, yeniden hareket edince tekrar başlar.</string>
     <string name="auto_record_stop_idle_seconds">Hareketsizlik süresi</string>
     <string name="auto_connect_on_start">Başlangıçta otomatik bağlan</string>
+    <string name="wake_on_power">Teker açılınca bağlan</string>
+    <string name="wake_on_power_hint">Android uygulamayı son tekerinizle bir kez eşler. Tekeri açık ve yakında tutun.</string>
+    <string name="wake_on_power_no_wheel">Önce tekerinize bir kez bağlanın.</string>
+    <string name="wake_on_power_failed">Eşleme başarısız. Tekeri yakında açıp tekrar deneyin.</string>
     <string name="wheel_name_display">Teker adı</string>
     <string name="wheel_name_none">Yok</string>
     <string name="wheel_name_model">Ad</string>

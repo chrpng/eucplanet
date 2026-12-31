@@ -669,6 +669,10 @@
     <string name="auto_record_start_in_motion_caption">Démarre au mouvement, s\'arrête après inactivité, redémarre dès que vous repartez.</string>
     <string name="auto_record_stop_idle_seconds">Arrêter après inactivité de</string>
     <string name="auto_connect_on_start">Connexion automatique au démarrage</string>
+    <string name="wake_on_power">Se connecter à l\'allumage de la roue</string>
+    <string name="wake_on_power_hint">Android associe une fois l\'app à votre dernière roue. Gardez la roue allumée et proche.</string>
+    <string name="wake_on_power_no_wheel">Connectez-vous d\'abord une fois à votre roue.</string>
+    <string name="wake_on_power_failed">Échec de l\'association. Allumez la roue à proximité et réessayez.</string>
     <string name="wheel_name_display">Nom de la roue</string>
     <string name="wheel_name_none">Aucun</string>
     <string name="wheel_name_model">Nom</string>

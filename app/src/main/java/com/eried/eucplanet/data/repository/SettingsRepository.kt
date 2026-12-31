@@ -120,6 +120,7 @@ class SettingsRepository(
  * AdvancedSettingsSpecGuardTest can run it without a store.
  */
 internal fun AppSettings.sanitized(): AppSettings = copy(
+    wakeOnPower = wakeOnPower.sanitized(),
     // A layout saved while a since-removed metric was offered: its tile goes,
     // rather than staying as a raw key over a dash.
     dashboardMetricOrder = withoutRetiredMetrics(dashboardMetricOrder),

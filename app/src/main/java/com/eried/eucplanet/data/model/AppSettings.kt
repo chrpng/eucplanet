@@ -34,6 +34,8 @@ data class AppSettings(
     val lastDeviceAddress: String? = null,
     val lastDeviceName: String? = null,
     val autoConnect: Boolean = true,
+    // Connect when the wheel powers on, through a companion-device association. Nested for the dex 255-arg limit.
+    val wakeOnPower: WakeOnPowerSettings = WakeOnPowerSettings(),
 
     /**
      * What the dashboard shows as the connected wheel's name: "MODEL" (the
@@ -1873,5 +1875,33 @@ data class OfflineRoutingSettings(
         const val MIRROR_URL = "https://huggingface.co/datasets/eucplanet/eucplanet-maps/resolve/main/routing/index.json"
         const val GITHUB_MIRROR_URL = "https://raw.githubusercontent.com/eried/eucplanet-maps/main/routing/index.json"
         const val BROUTER_URL = "https://brouter.de/brouter"
+    }
+}
+
+/**
+ * Wake on power-on: Android watches for the paired wheel and wakes the app to
+ * connect when it appears (see WheelWake). Feature-local, nested so
+ * AppSettings.copy() stays under the JVM/dex 255-argument limit.
+ */
+data class WakeOnPowerSettings(
+    val enabled: Boolean = false,
+    /** The wheel Android was asked to watch for, upper-case MAC. Blank when none. */
+    val address: String = "",
+    /** CompanionDeviceManager association id, -1 when none. */
+    val associationId: Int = -1,
+) {
+    companion object {
+        private val MAC_RE = Regex("^[0-9A-F]{2}(:[0-9A-F]{2}){5}$")
+
+        /** An upper-case MAC, or blank for anything that is not one. */
+        fun cleanAddress(raw: String?): String =
+            raw?.trim()?.uppercase()?.takeIf { MAC_RE.matches(it) } ?: ""
+    }
+
+    /** No valid wheel to watch means nothing to wake for. */
+    fun sanitized(): WakeOnPowerSettings {
+        val a = cleanAddress(address)
+        return if (a.isEmpty()) WakeOnPowerSettings()
+        else copy(address = a, associationId = associationId.coerceAtLeast(-1))
     }
 }

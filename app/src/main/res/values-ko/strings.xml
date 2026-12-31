@@ -669,6 +669,10 @@
     <string name="auto_record_start_in_motion_caption">움직이면 시작하고, 멈춰 있으면 자동으로 끝내며, 다음 주행에서 다시 시작합니다.</string>
     <string name="auto_record_stop_idle_seconds">정지 후 종료 시간</string>
     <string name="auto_connect_on_start">시작 시 자동 연결</string>
+    <string name="wake_on_power">휠 전원이 켜지면 연결</string>
+    <string name="wake_on_power_hint">Android가 앱을 마지막 휠과 한 번 페어링합니다. 휠을 켜서 가까이 두세요.</string>
+    <string name="wake_on_power_no_wheel">먼저 휠에 한 번 연결하세요.</string>
+    <string name="wake_on_power_failed">페어링 실패. 휠을 가까이에서 켜고 다시 시도하세요.</string>
     <string name="wheel_name_display">휠 이름</string>
     <string name="wheel_name_none">없음</string>
     <string name="wheel_name_model">이름</string>

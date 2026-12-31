@@ -669,6 +669,10 @@
     <string name="auto_record_start_in_motion_caption">Start bij beweging, stopt na stilstand, start opnieuw zodra je weer rijdt.</string>
     <string name="auto_record_stop_idle_seconds">Stoppen na inactiviteit van</string>
     <string name="auto_connect_on_start">Automatisch verbinden bij starten</string>
+    <string name="wake_on_power">Verbinden als het wiel aangaat</string>
+    <string name="wake_on_power_hint">Android koppelt de app één keer aan je laatste wiel. Houd het wiel aan en dichtbij.</string>
+    <string name="wake_on_power_no_wheel">Maak eerst één keer verbinding met je wiel.</string>
+    <string name="wake_on_power_failed">Koppelen mislukt. Zet het wiel dichtbij aan en probeer opnieuw.</string>
     <string name="wheel_name_display">Wielnaam</string>
     <string name="wheel_name_none">Geen</string>
     <string name="wheel_name_model">Naam</string>

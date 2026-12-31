@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import android.content.Context
 import android.location.Location
+import com.eried.eucplanet.R
 import com.eried.eucplanet.ble.ConnectionState
 import com.eried.eucplanet.data.model.BatteryPercentSettings
 import com.eried.eucplanet.data.model.ProximityLockSettings
@@ -640,6 +641,79 @@ class SettingsViewModel(
         }
     }
     fun updateAutoConnect(v: Boolean) = update { copy(autoConnect = v) }
+
+    // --- Connect when the wheel powers on (companion-device association) ---
+
+    sealed interface WakeEvent {
+        /** Show Android's pairing confirm dialog. */
+        data class Confirm(val sender: android.content.IntentSender) : WakeEvent
+        data class Message(val res: Int) : WakeEvent
+    }
+
+    private val _wakeEvents = kotlinx.coroutines.flow.MutableSharedFlow<WakeEvent>(extraBufferCapacity = 4)
+    val wakeEvents: kotlinx.coroutines.flow.SharedFlow<WakeEvent> = _wakeEvents
+
+    /** Android 13+ with companion-device support. */
+    val wakeSupported: Boolean get() = com.eried.eucplanet.service.WheelAssociation.supported(context)
+
+    /** The wheel was connected when pairing began and is let go while Android looks for it. */
+    private var wakeReconnect: Pair<String, String?>? = null
+
+    fun updateWakeOnPower(on: Boolean) {
+        viewModelScope.launch {
+            val s = settingsRepository.get()
+            val old = s.wakeOnPower
+            com.eried.eucplanet.service.WheelAssociation.forget(context, old.address, old.associationId)
+            if (!on || android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU) {
+                settingsRepository.update { it.copy(wakeOnPower = com.eried.eucplanet.data.model.WakeOnPowerSettings()) }
+                return@launch
+            }
+            val address = com.eried.eucplanet.data.model.WakeOnPowerSettings.cleanAddress(s.lastDeviceAddress)
+            if (address.isEmpty()) {
+                _wakeEvents.emit(WakeEvent.Message(R.string.wake_on_power_no_wheel))
+                return@launch
+            }
+            // A connected wheel usually stops advertising, so Android could not
+            // find it. Let it go while the dialog looks, and reconnect after.
+            if (wheelRepository.connectionState.value == ConnectionState.CONNECTED) {
+                wakeReconnect = address to s.lastDeviceName
+                wheelRepository.disconnect()
+                kotlinx.coroutines.delay(1500)
+            }
+            com.eried.eucplanet.service.WheelAssociation.associate(
+                context, address,
+                object : com.eried.eucplanet.service.WheelAssociation.Listener {
+                    override fun onPending(sender: android.content.IntentSender) {
+                        _wakeEvents.tryEmit(WakeEvent.Confirm(sender))
+                    }
+                    override fun onCreated(associationId: Int) {
+                        viewModelScope.launch {
+                            com.eried.eucplanet.service.WheelAssociation.observe(context, address)
+                            settingsRepository.update {
+                                it.copy(wakeOnPower = com.eried.eucplanet.data.model.WakeOnPowerSettings(
+                                    enabled = true, address = address, associationId = associationId))
+                            }
+                            reconnectAfterWakeSetup()
+                        }
+                    }
+                    override fun onFailed(reason: String?) {
+                        android.util.Log.i("SettingsViewModel", "wake pairing failed: $reason")
+                        _wakeEvents.tryEmit(WakeEvent.Message(R.string.wake_on_power_failed))
+                        reconnectAfterWakeSetup()
+                    }
+                },
+            )
+        }
+    }
+
+    /** The rider closed Android's dialog without picking the wheel. */
+    fun onWakeConfirmCancelled() = reconnectAfterWakeSetup()
+
+    private fun reconnectAfterWakeSetup() {
+        val (address, name) = wakeReconnect ?: return
+        wakeReconnect = null
+        wheelRepository.connect(address, name, isAuto = true)
+    }
     fun updateChargingAutoOpen(v: Boolean) = update { copy(chargingAutoOpen = v) }
     fun updateChargingDashboardIcon(v: Boolean) = update { copy(chargingDashboardIcon = v) }
     fun updateBackButtonAction(value: String) = update { copy(backButtonAction = value) }

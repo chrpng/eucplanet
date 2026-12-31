@@ -669,6 +669,10 @@
     <string name="auto_record_start_in_motion_caption">Починає, щойно ви рушите, зупиняє після простою і знову починає, коли ви рушите далі.</string>
     <string name="auto_record_stop_idle_seconds">Зупиняти після простою</string>
     <string name="auto_connect_on_start">Автопідключення під час запуску</string>
+    <string name="wake_on_power">Підключатися при ввімкненні колеса</string>
+    <string name="wake_on_power_hint">Android один раз пов\'язує застосунок з останнім колесом. Тримайте колесо ввімкненим і поруч.</string>
+    <string name="wake_on_power_no_wheel">Спершу підключіться до колеса.</string>
+    <string name="wake_on_power_failed">Не вдалося пов\'язати. Увімкніть колесо поруч і спробуйте ще раз.</string>
     <string name="wheel_name_display">Назва колеса</string>
     <string name="wheel_name_none">Немає</string>
     <string name="wheel_name_model">Назва</string>
