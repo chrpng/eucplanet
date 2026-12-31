@@ -12,15 +12,16 @@ package com.eried.eucplanet.service
  *   phone speaker. Headphones that connect up to [WINDOW_MS] after the wheel
  *   still count; after that the session gives up.
  * - Never while music is already playing, and never during Legal Mode lockdown.
- * - A chosen player gets a play key of its own first. If nothing is playing
- *   [FALLBACK_MS] later, a plain play key goes to whichever player Android
- *   last used.
+ * - A chosen player is started first (its media browser, then its own
+ *   button receiver, see MusicStarter). If nothing is playing [FALLBACK_MS]
+ *   later, a plain play key goes to whichever player Android last used.
  */
 object PlayOnConnectPolicy {
 
     const val SAME_SESSION_MS = 120_000L
     const val WINDOW_MS = 60_000L
-    const val FALLBACK_MS = 2_500L
+    /** Covers the media browser's 3 s connect timeout plus the player starting. */
+    const val FALLBACK_MS = 6_000L
 
     enum class Action {
         NONE,
